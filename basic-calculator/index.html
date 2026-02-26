@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator-card">
+            <!-- Display Section -->
+            <div class="display-section">
+                <div class="memory-indicator" id="memoryIndicator"></div>
+                <div class="display-previous" id="displayPrevious"></div>
+                <div class="display-input" id="displayInput">0</div>
+                <div class="display-result" id="displayResult"></div>
+            </div>
+
+            <!-- Memory Buttons Row -->
+            <div class="memory-buttons">
+                <button class="memory-btn" id="mcBtn" data-action="mc" title="Memory Clear">MC</button>
+                <button class="memory-btn" id="mrBtn" data-action="mr" title="Memory Recall">MR</button>
+                <button class="memory-btn" id="mPlusBtn" data-action="m+" title="Memory Add">M+</button>
+                <button class="memory-btn" id="mMinusBtn" data-action="m-" title="Memory Subtract">M-</button>
+            </div>
+
+            <!-- Calculator Buttons Grid -->
+            <div class="buttons-grid">
+                <!-- First Row: Clear, Backspace, Percentage, Square Root -->
+                <button class="btn function-btn" data-action="clear" title="Clear (Escape)">C</button>
+                <button class="btn function-btn" data-action="backspace" title="Backspace (Backspace)">⌫</button>
+                <button class="btn function-btn" data-action="percent" title="Percentage (%)">%</button>
+                <button class="btn operator-btn" data-action="sqrt" title="Square Root (√)">√</button>
+
+                <!-- Second Row: 7, 8, 9, Division -->
+                <button class="btn number-btn" data-value="7">7</button>
+                <button class="btn number-btn" data-value="8">8</button>
+                <button class="btn number-btn" data-value="9">9</button>
+                <button class="btn operator-btn" data-action="divide" title="Divide (/)">÷</button>
+
+                <!-- Third Row: 4, 5, 6, Multiply -->
+                <button class="btn number-btn" data-value="4">4</button>
+                <button class="btn number-btn" data-value="5">5</button>
+                <button class="btn number-btn" data-value="6">6</button>
+                <button class="btn operator-btn" data-action="multiply" title="Multiply (*)">×</button>
+
+                <!-- Fourth Row: 1, 2, 3, Subtract -->
+                <button class="btn number-btn" data-value="1">1</button>
+                <button class="btn number-btn" data-value="2">2</button>
+                <button class="btn number-btn" data-value="3">3</button>
+                <button class="btn operator-btn" data-action="subtract" title="Subtract (-)">−</button>
+
+                <!-- Fifth Row: Decimal, 0, Equals, Add -->
+                <button class="btn function-btn" data-action="decimal" title="Decimal (.)">.</button>
+                <button class="btn number-btn" data-value="0">0</button>
+                <button class="btn equals-btn" data-action="equals" title="Equals (Enter)">=</button>
+                <button class="btn operator-btn" data-action="add" title="Add (+)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

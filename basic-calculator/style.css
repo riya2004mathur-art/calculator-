@@ -1,0 +1,508 @@
+/* ============================================
+   Basic Calculator - Style.css
+   Cartoonish + Minimal Aesthetic Design
+   ============================================ */
+
+/* CSS Variables for Dark Blue + Purple Theme */
+:root {
+    /* Dark Background Colors */
+    --bg-color: #0f0f1a;
+    --card-bg: #000;
+    --card-shadow: #3a085f;
+    
+    /* Display Colors */
+    --display-bg: #16213e;
+    --display-text: #e8e8e8;
+    --display-result: #7b68ee;
+    
+    /* Button Colors */
+    --number-bg: #1f2937;
+    --number-hover: #374151;
+    --number-shadow: #111827;
+    
+    /* Operator Colors - Purple */
+    --operator-bg: #2d1b4e;
+    --operator-hover: #4c2d7a;
+    --operator-text: #a78bfa;
+    --operator-shadow: #1e1b4b;
+    
+    /* Function Colors - Muted Blue */
+    --function-bg: #1e3a5f;
+    --function-hover: #2d4a6f;
+    --function-text: #60a5fa;
+    --function-shadow: #172554;
+    
+    /* Equals Button - Vibrant Purple */
+    --equals-bg: #4c1d95;
+    --equals-hover: #6d28d9;
+    --equals-text: #c4b5fd;
+    --equals-shadow: #2e1065;
+    
+    /* Memory Button Colors - Soft Pink */
+    --memory-bg: #3d1f3d;
+    --memory-hover: #4a2550;
+    --memory-text: #f472b6;
+    --memory-shadow: #250a24;
+    
+    /* Border Radius */
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(75, 0, 130, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(123, 104, 238, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(30, 58, 95, 0.3) 0%, transparent 70%);
+}
+
+/* Calculator Container */
+.calculator-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Calculator Card */
+.calculator-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(123, 104, 238, 0.1) inset;
+    width: 100%;
+    animation: cardAppear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cardAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Display Section */
+.display-section {
+    background: var(--display-bg);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    text-align: right;
+    position: relative;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.3) inset,
+        0 2px 4px rgba(0, 0, 0, 0.2) inset;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+/* Memory Indicator */
+.memory-indicator {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--memory-text);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.memory-indicator.active {
+    opacity: 1;
+}
+
+/* Display Previous (first number + operator) */
+.display-previous {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--operator-text);
+    opacity: 0;
+    transition: opacity var(--transition-fast), transform var(--transition-normal);
+    transform: translateY(0);
+    min-height: 20px;
+    margin-bottom: 2px;
+    text-align: right;
+    word-break: break-all;
+}
+
+.display-previous.show {
+    opacity: 0.6;
+}
+
+.display-previous.slide {
+    animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+    0% {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+}
+
+/* Display Input */
+.display-input {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--display-text);
+    line-height: 1.1;
+    word-break: break-all;
+    word-wrap: break-word;
+    max-height: 44px;
+    overflow: hidden;
+    transition: transform var(--transition-normal);
+}
+
+/* Display Result */
+.display-result {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--display-result);
+    margin-top: 4px;
+    min-height: 22px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.display-result.show {
+    opacity: 1;
+}
+
+/* Memory Buttons Row */
+.memory-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.memory-btn {
+    background: var(--memory-bg);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--memory-text);
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--memory-shadow);
+    transition: all var(--transition-fast);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.memory-btn:hover {
+    background: var(--memory-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--memory-shadow);
+}
+
+.memory-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--memory-shadow);
+}
+
+.memory-btn.active {
+    background: var(--memory-shadow);
+    box-shadow: 0 2px 0 var(--memory-text);
+}
+
+/* Buttons Grid */
+.buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Base Button Styles */
+.btn {
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 18px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button Hover Effects */
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: translateY(2px);
+}
+
+/* Number Buttons */
+.number-btn {
+    background: var(--number-bg);
+    color: var(--display-text);
+    box-shadow: 
+        0 6px 0 var(--number-shadow),
+        0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.number-btn:hover {
+    background: var(--number-hover);
+    box-shadow: 
+        0 8px 0 var(--number-shadow),
+        0 12px 16px rgba(0, 0, 0, 0.4);
+}
+
+.number-btn:active {
+    box-shadow: 
+        0 3px 0 var(--number-shadow),
+        0 4px 6px rgba(0, 0, 0, 0.3);
+    transform: translateY(3px);
+}
+
+/* Operator Buttons */
+.operator-btn {
+    background: var(--operator-bg);
+    color: var(--operator-text);
+    box-shadow: 
+        0 6px 0 var(--operator-shadow),
+        0 8px 12px rgba(107, 70, 193, 0.15);
+}
+
+.operator-btn:hover {
+    background: var(--operator-hover);
+    box-shadow: 
+        0 8px 0 var(--operator-shadow),
+        0 12px 16px rgba(107, 70, 193, 0.2);
+}
+
+.operator-btn:active {
+    box-shadow: 
+        0 3px 0 var(--operator-shadow),
+        0 4px 6px rgba(107, 70, 193, 0.15);
+    transform: translateY(3px);
+}
+
+.operator-btn.active {
+    background: var(--operator-shadow);
+    box-shadow: 
+        0 3px 0 var(--operator-text),
+        0 4px 6px rgba(107, 70, 193, 0.15);
+    transform: translateY(3px);
+}
+
+/* Function Buttons */
+.function-btn {
+    background: var(--function-bg);
+    color: var(--function-text);
+    box-shadow: 
+        0 6px 0 var(--function-shadow),
+        0 8px 12px rgba(192, 86, 33, 0.15);
+}
+
+.function-btn:hover {
+    background: var(--function-hover);
+    box-shadow: 
+        0 8px 0 var(--function-shadow),
+        0 12px 16px rgba(192, 86, 33, 0.2);
+}
+
+.function-btn:active {
+    box-shadow: 
+        0 3px 0 var(--function-shadow),
+        0 4px 6px rgba(192, 86, 33, 0.15);
+    transform: translateY(3px);
+}
+
+/* Equals Button */
+.equals-btn {
+    background: var(--equals-bg);
+    color: var(--equals-text);
+    box-shadow: 
+        0 6px 0 var(--equals-shadow),
+        0 8px 12px rgba(39, 103, 73, 0.2);
+    font-size: 26px;
+}
+
+.equals-btn:hover {
+    background: var(--equals-hover);
+    box-shadow: 
+        0 8px 0 var(--equals-shadow),
+        0 12px 16px rgba(39, 103, 73, 0.25);
+}
+
+.equals-btn:active {
+    box-shadow: 
+        0 3px 0 var(--equals-shadow),
+        0 4px 6px rgba(39, 103, 73, 0.2);
+    transform: translateY(3px);
+}
+
+/* Result Animation */
+.display-section.result-animation {
+    animation: resultPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes resultPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+        background: rgba(123, 104, 238, 0.3);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Error State */
+.display-section.error {
+    animation: errorShake 0.4s ease;
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+/* Responsive Design */
+
+/* Tablet */
+@media (max-width: 480px) {
+    .calculator-card {
+        padding: 20px;
+        border-radius: var(--radius-md);
+    }
+
+    .display-section {
+        padding: 16px 20px;
+        min-height: 80px;
+    }
+
+    .display-input {
+        font-size: 28px;
+    }
+
+    .buttons-grid {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 14px 10px;
+        font-size: 18px;
+        border-radius: var(--radius-sm);
+    }
+
+    .memory-btn {
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+
+    .equals-btn {
+        font-size: 22px;
+    }
+}
+
+/* Mobile Small */
+@media (max-width: 360px) {
+    .calculator-card {
+        padding: 16px;
+    }
+
+    .display-input {
+        font-size: 24px;
+    }
+
+    .btn {
+        padding: 12px 8px;
+        font-size: 16px;
+    }
+
+    .buttons-grid {
+        gap: 8px;
+    }
+}
+
+/* Large Desktop */
+@media (min-width: 768px) {
+    .calculator-card {
+        max-width: 420px;
+    }
+
+    .btn:hover {
+        transform: translateY(-4px);
+    }
+}
+
+/* Accessibility - Focus States */
+.btn:focus {
+    outline: none;
+    box-shadow: 
+        0 0 0 3px rgba(107, 70, 193, 0.4),
+        0 6px 0 var(--operator-shadow);
+}
+
+.number-btn:focus {
+    box-shadow: 
+        0 0 0 3px rgba(45, 55, 72, 0.3),
+        0 6px 0 var(--number-shadow);
+}
+
+.equals-btn:focus {
+    box-shadow: 
+        0 0 0 3px rgba(39, 103, 73, 0.4),
+        0 6px 0 var(--equals-shadow);
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .btn {
+        border: 2px solid #a78bfa;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .display-section,
+    .calculator-card {
+        transition: none;
+        animation: none;
+    }
+}
